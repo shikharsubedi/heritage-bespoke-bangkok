@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heritage Bespoke Bangkok</title>
+  <meta name="description" content="Bespoke suits, custom shirts, and refined tailoring in Bangkok." />
+  <style>
+    :root {
+      --bg: #0f0e0c;
+      --panel: #171613;
+      --panel-2: #1f1d19;
+      --text: #f5f1e8;
+      --muted: #c8c0b2;
+      --line: #312d26;
+      --accent: #d4b06a;
+      --accent-dark: #b89450;
+      --max: 1180px;
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #18140d;
+    }
+
+    .button-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .button-secondary {
+      border: 1px solid #4b4439;
+      color: var(--text);
+    }
+
+    .button-secondary:hover {
+      background: #1a1814;
+    }
+
+    .hero {
+      padding: 28px 0 72px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #15130f 0%, #0f0e0c 100%);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 8px 0 28px;
+    }
+
+    .brand {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 1.08rem;
+    }
+
+    .hero-meta {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-card,
+    .panel,
+    .gallery-card,
+    .service-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hero-card img {
+      height: 560px;
+      object-fit: cover;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .about-grid,
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 28px;
+    }
+
+    .highlights {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .highlight {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      color: var(--muted);
+    }
+
+    .services {
+      background: #14120f;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .service-card {
+      padding: 24px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .gallery-card img {
+      height: 340px;
+      object-fit: cover;
+    }
+
+    .visit-copy {
+      color: var(--muted);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      border: 0;
+      display: block;
+    }
+
+    .cta {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: #a99f90;
+      font-size: 0.92rem;
+      padding: 22px 0 36px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .visit-grid,
+      .services-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .visit-grid,
+      .services-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card img {
+        height: 420px;
+      }
+
+      .gallery-card img {
+        height: 280px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">Heritage Bespoke Bangkok</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#visit">Visit</a>
+          <a href="mailto:contact@heritagebespokebangkok.com">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Bangkok Bespoke Tailoring</div>
+          <h1>Refined custom tailoring with a personal touch.</h1>
+          <p class="lead">
+            Heritage Bespoke Bangkok creates bespoke suits, custom shirts, and elegant tailored garments for business, weddings, and everyday sophistication.
+          </p>
+          <div class="button-row">
+            <a class="button button-primary" href="mailto:contact@heritagebespokebangkok.com">Email Us</a>
+            <a class="button button-secondary" href="https://www.google.com/maps/dir/?api=1&destination=Heritage%20Bespoke%20Bangkok%2C%20Bangkok%2C%20Thailand">Get Directions</a>
+            <a class="button button-secondary" href="#gallery">View Gallery</a>
+          </div>
+          <div class="hero-meta">
+            Bangkok, Thailand<br />
+            Email: <a href="mailto:contact@heritagebespokebangkok.com">contact@heritagebespokebangkok.com</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="images/shopview.jpg" alt="Heritage Bespoke Bangkok storefront" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2>Craftsmanship shaped around the client.</h2>
+        <p class="lead">
+          Each garment is built with careful measurements, considered styling, and a focus on clean fit. From fabric selection to finishing details, the tailoring process is designed to feel personal, precise, and lasting.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Why clients choose Heritage Bespoke</h3>
+        <div class="highlights">
+          <div class="highlight">Personal fittings and close attention to detail</div>
+          <div class="highlight">Elegant tailoring for both classic and modern style</div>
+          <div class="highlight">Ideal for weddings, business wear, and special events</div>
+          <div class="highlight">Convenient Bangkok location for local and visiting clients</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="container">
+      <div class="eyebrow">Services</div>
+      <h2>Tailoring services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Bespoke Suits</h3>
+          <p>Custom suits tailored for business, weddings, and special occasions.</p>
+        </div>
+        <div class="service-card">
+          <h3>Custom Shirts</h3>
+          <p>Personalized shirts with your preferred fit, collar, cuff, and fabric choice.</p>
+        </div>
+        <div class="service-card">
+          <h3>Alterations</h3>
+          <p>Professional alterations and fit adjustments for a more refined silhouette.</p>
+        </div>
+        <div class="service-card">
+          <h3>Consultation & Fittings</h3>
+          <p>One-on-one advice on fabric, styling, construction, and finishing details.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="eyebrow">Gallery</div>
+      <h2>Inside the shop and finished looks</h2>
+      <div class="gallery-grid">
+        <div class="gallery-card"><img src="images/shopview.jpg" alt="Storefront of Heritage Bespoke Bangkok" /></div>
+        <div class="gallery-card"><img src="images/fullWhite.jpg" alt="Client wearing a light tailored suit in the showroom" /></div>
+        <div class="gallery-card"><img src="images/coat.jpg" alt="Grey bespoke jacket displayed in front of fabric shelves" /></div>
+        <div class="gallery-card"><img src="images/thaiMan.jpg" alt="Client wearing a cream tailored suit" /></div>
+        <div class="gallery-card"><img src="images/woman.jpg" alt="Women’s tailored blazer styling" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="container visit-grid">
+      <div class="panel">
+        <div class="eyebrow">Visit</div>
+        <h2>Heritage Bespoke Bangkok</h2>
+        <p class="visit-copy">
+          Visit the showroom for personal consultation, fittings, and fabric selection.
+        </p>
+        <p class="visit-copy">
+          Bangkok, Thailand<br />
+          Email: <a href="mailto:contact@heritagebespokebangkok.com">contact@heritagebespokebangkok.com</a>
+        </p>
+        <div class="button-row">
+          <a class="button button-primary" href="https://www.google.com/maps/place/Heritage+Bespoke+Bangkok">Open Google Maps</a>
+          <a class="button button-secondary" href="https://www.google.com/maps/dir/?api=1&destination=Heritage%20Bespoke%20Bangkok%2C%20Bangkok%2C%20Thailand">Get Directions</a>
+          <a class="button button-secondary" href="mailto:contact@heritagebespokebangkok.com">Email the Store</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <iframe
+          class="map-frame"
+          title="Heritage Bespoke Bangkok Map"
+          src="https://www.google.com/maps?q=Heritage%20Bespoke%20Bangkok&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Book your bespoke consultation</h2>
+      <p>
+        Reach out to discuss fabrics, style preferences, measurements, and appointment availability.
+      </p>
+      <div class="button-row" style="justify-content:center;">
+        <a class="button button-primary" href="mailto:contact@heritagebespokebangkok.com">contact@heritagebespokebangkok.com</a>
+        <a class="button button-secondary" href="https://www.google.com/maps/dir/?api=1&destination=Heritage%20Bespoke%20Bangkok%2C%20Bangkok%2C%20Thailand">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Heritage Bespoke Bangkok · Bangkok, Thailand
+    </div>
+  </footer>
+</body>
+</html>
